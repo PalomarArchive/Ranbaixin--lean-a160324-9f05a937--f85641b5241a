@@ -1,0 +1,355 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "An exact slice criterion for square, pentagonal and hexagonal sums",
+    "description": "For nonnegative integers n,t,m with N = 6n + 1 = 40885m + 2t², the integer equations n = x² + y(3y−1)/2 + z(2z−1) and 3y + 2z + 2x − 1 = 2t are solvable exactly when m is a sum of two squares. Whenever solvable, there is a solution with y,z positive, giving a triple counted by OEIS A160324 after taking the absolute value of x. Arbitrarily large squarefree N pass this test but admit no expression N = ka² + 6b² for k in {1,7,13,19,91}. The general squarefree case remains open in this work.",
+    "authors": [
+      "Ranbaixin"
+    ],
+    "responsible_maintainers": [
+      "Ranbaixin"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11E25",
+      "11D45"
+    ]
+  },
+  "sources": [
+    {
+      "title": "An exact slice criterion for square, pentagonal and hexagonal sums",
+      "type": "original-proof",
+      "relationship": "other",
+      "authors": [
+        "Ranbaixin"
+      ],
+      "location": "README.md, Sections 1–3",
+      "note": "Planar certificate and applications to a prescribed slice. We claim no priority for the existence of unbounded represented squarefree values."
+    },
+    {
+      "title": "OEIS A160324",
+      "type": "web discussion",
+      "relationship": "background",
+      "id": "https://oeis.org/A160324",
+      "note": "The original representation count."
+    },
+    {
+      "title": "On universal sums of polygonal numbers",
+      "type": "paper",
+      "relationship": "background",
+      "authors": [
+        "Zhi-Wei Sun"
+      ],
+      "id": "https://arxiv.org/abs/0905.0635v22",
+      "location": "Theorem 1.7(i) and Conjecture 1.3(ii)",
+      "note": "Signed representation theorem and a conjecture about the range of the count."
+    },
+    {
+      "title": "Almost universal sums of three equally spaced polygonal orders",
+      "type": "paper",
+      "relationship": "background",
+      "authors": [
+        "Jaime Nistal"
+      ],
+      "id": "https://aixiv.online/html/2612.05540v1",
+      "location": "Theorem 1, Sections 2–3",
+      "note": "At m = 4 and h = 1 the preprint reports eventual existence with nonnegative indices. The result here is a sufficient criterion at every size with a prescribed linear equation."
+    },
+    {
+      "title": "On Representations as a Square, a Pentagonal Number, and a Hexagonal Number",
+      "type": "paper",
+      "relationship": "background",
+      "authors": [
+        "iLvoznyi"
+      ],
+      "id": "https://doi.org/10.5281/zenodo.24763614",
+      "location": "v1.0.0, Q2916, K(p₀) and T05",
+      "note": "The complete argument assumes GRH. The ternary and binary sufficient conditions are unconditional. Section 3 compares these conditions."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "PALOMAR-2026-12-15-000003",
+      "relationship": "other",
+      "note": "Version 1 handles a nontrivial square divisor of N. The present criterion reaches squarefree values.",
+      "location": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000003&version=1"
+    },
+    {
+      "id": "PALOMAR-2026-12-21-000002",
+      "relationship": "other",
+      "note": "Version 1 describes prime paths between points on the same sphere. This construction supplies a point on a prescribed slice.",
+      "location": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000002&version=1"
+    },
+    {
+      "id": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/160324.lean",
+      "relationship": "other",
+      "note": "Lines 30–48 supply the definitions in Challenge and Solution, copyright The Formal Conjectures Authors. The universal conjecture is outside the scope of this package."
+    },
+    {
+      "id": "https://github.com/lefttosolve2/open-math-agents/pull/195310",
+      "relationship": "other",
+      "note": "The conversion from completed squares to the count follows @perturbedmuffin via @vubui. Left to Solve portions are copyright 2026 Guillaume Baud and contributors, Apache-2.0."
+    },
+    {
+      "id": "https://github.com/lefttosolve2/open-math-agents/pull/247552",
+      "relationship": "other",
+      "note": "Ranbaixin’s square-divisor reduction supplies the squarefree comparison target and the conversion used here."
+    },
+    {
+      "id": "https://github.com/lefttosolve2/open-math-agents/pull/273244",
+      "relationship": "other",
+      "note": "@vovakirdan formalizes a cap test projecting the level-27 equation to one coordinate, based on iLvoznyi’s work."
+    },
+    {
+      "id": "https://github.com/lefttosolve2/open-math-agents/pull/333256",
+      "relationship": "other",
+      "note": "At 2f1030066655ef5335b2d2ea7bb9946b737cd28a, @para1lel’s fromBinary criterion requires 7 dividing N − 6Z². The separate_tail theorem excludes every such Z."
+    }
+  ],
+  "status": {
+    "scope": "Twelve declarations cover the planar certificate, the fixed-slice equivalences, positivity, squarefree families and simultaneous exclusion of five binary forms. The determinant comparison and examples are informal. No universal squarefree assertion is made.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "PlanarTransfer.orient",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.slice",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.positive",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.positive_of_valuations",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.unbounded_tail",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.avoid_seven",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.separate_tail",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.project",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.slice_iff",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.signed_slice_iff",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.avoid_five_forms",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "PlanarTransfer.separate_five",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "gpt-6.3-astra (max)"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Exact integer searches, public reference checks, Lean 4.35.0, pinned Mathlib and local offline Comparator.",
+        "prompting_notes": "Under the direction of Ranbaixin, an agent developed the certificate, proofs and manuscript. A separate agent checked the source comparisons and suggested the converse and the overlapping example for Q2916."
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "The integer equations are formalized using the equivalent completed-square identity. The slice is imposed on signed x. Its absolute value is used only for the nonnegative count. The general conjecture has no input hypothesis. Challenge.lean contains twelve deliberate placeholders excluded from the zero count for Solution.lean."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Local Lean elaboration succeeded on 24 December 2026. A separate agent contributed to the converse and prior-work comparison. No human peer review is claimed."
+  },
+  "alignment": {
+    "namespace": "PlanarTransfer",
+    "statements": [
+      {
+        "source": "README.md, Section 1",
+        "lean": "PlanarTransfer.orient",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 2",
+        "lean": "PlanarTransfer.slice",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 2",
+        "lean": "PlanarTransfer.positive",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 2",
+        "lean": "PlanarTransfer.positive_of_valuations",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 3",
+        "lean": "PlanarTransfer.unbounded_tail",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 3",
+        "lean": "PlanarTransfer.avoid_seven",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 3",
+        "lean": "PlanarTransfer.separate_tail",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 2",
+        "lean": "PlanarTransfer.project",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 2",
+        "lean": "PlanarTransfer.slice_iff",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 2",
+        "lean": "PlanarTransfer.signed_slice_iff",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 3",
+        "lean": "PlanarTransfer.avoid_five_forms",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Section 3",
+        "lean": "PlanarTransfer.separate_five",
+        "module": "Solution",
+        "status": "proved"
+      }
+    ]
+  }
+}
